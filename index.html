@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="description" content="Página oficial para solicitar a exclusão de conta e dados associados ao aplicativo Solvia." />
+  <meta name="robots" content="index,follow" />
+  <title>Exclusão de Conta | Solvia</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fbfd;
+      --surface-2: #f3f8fb;
+      --text: #080c1c;
+      --muted: #687080;
+      --blue: #08a6e8;
+      --cyan: #00b9d0;
+      --green: #00cf91;
+      --line: #e6ebf1;
+      --danger: #ef4444;
+      --shadow: 0 18px 48px rgba(8,12,28,.08);
+      --gradient: linear-gradient(90deg, var(--blue) 0%, var(--cyan) 48%, var(--green) 100%);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 91% 6%, rgba(8,166,232,.08), transparent 28rem),
+        radial-gradient(circle at 4% 96%, rgba(0,207,145,.06), transparent 26rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: #079fd8; text-underline-offset: 3px; }
+    a:hover { color: #00b984; }
+
+    .shell { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.93);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      font-size: 1.85rem;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -.055em;
+      text-decoration: none;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-badge {
+      border: 1px solid rgba(0,185,196,.22);
+      background: linear-gradient(90deg, rgba(8,166,232,.07), rgba(0,207,145,.07));
+      color: #087e9b;
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: .8rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .hero {
+      padding: 86px 0 48px;
+      border-bottom: 1px solid #edf1f5;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(8,166,232,.09), rgba(0,207,145,.09));
+      color: #078fae;
+      font-size: .76rem;
+      font-weight: 850;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 { color: var(--text); margin-top: 0; }
+    h1 {
+      max-width: 900px;
+      margin-bottom: 22px;
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      line-height: .98;
+      letter-spacing: -.06em;
+      font-weight: 900;
+    }
+
+    .gradient-text {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-lead {
+      max-width: 810px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.18rem);
+    }
+
+    .content { padding: 54px 0 92px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(300px, .8fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .card {
+      background: rgba(255,255,255,.92);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 30px;
+    }
+
+    .card.accent {
+      position: relative;
+      overflow: hidden;
+      border-color: rgba(0,185,196,.20);
+    }
+    .card.accent::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: var(--gradient);
+    }
+
+    h2 {
+      margin-bottom: 12px;
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+      letter-spacing: -.035em;
+      line-height: 1.15;
+    }
+
+    h3 {
+      margin: 28px 0 10px;
+      font-size: 1.03rem;
+      letter-spacing: -.015em;
+    }
+
+    p { margin: 0 0 16px; color: var(--muted); }
+
+    .steps {
+      display: grid;
+      gap: 13px;
+      margin: 24px 0 0;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 13px;
+      align-items: start;
+      padding: 15px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid #edf1f5;
+    }
+
+    .num {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      color: #fff;
+      font-size: .85rem;
+      font-weight: 900;
+      background: var(--gradient);
+    }
+
+    .step strong { display: block; margin-bottom: 2px; color: var(--text); }
+    .step span { color: var(--muted); font-size: .93rem; }
+
+    .request-box {
+      margin-top: 28px;
+      padding: 22px;
+      border: 1px solid rgba(8,166,232,.18);
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(8,166,232,.055), rgba(0,207,145,.06));
+    }
+
+    .request-box h3 { margin-top: 0; }
+
+    label {
+      display: block;
+      margin: 14px 0 6px;
+      color: var(--text);
+      font-size: .84rem;
+      font-weight: 800;
+    }
+
+    input, textarea {
+      width: 100%;
+      border: 1px solid #dce4ec;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+      padding: 12px 13px;
+      outline: none;
+      transition: border-color .18s ease, box-shadow .18s ease;
+    }
+
+    textarea { min-height: 94px; resize: vertical; }
+
+    input:focus, textarea:focus {
+      border-color: rgba(8,166,232,.7);
+      box-shadow: 0 0 0 4px rgba(8,166,232,.10);
+    }
+
+    .button {
+      width: 100%;
+      border: 0;
+      border-radius: 13px;
+      margin-top: 16px;
+      padding: 14px 18px;
+      color: white;
+      background: var(--gradient);
+      font: inherit;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0,185,196,.18);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .button:hover { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(0,185,196,.23); }
+
+    .hint {
+      margin: 12px 0 0;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+
+    .list {
+      margin: 12px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+    .list li { margin: 8px 0; }
+
+    .notice {
+      margin-top: 22px;
+      padding: 16px 18px;
+      border-left: 4px solid var(--blue);
+      border-radius: 12px;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+
+    .side-card + .side-card { margin-top: 20px; }
+    .side-card strong { color: var(--text); }
+
+    .contact {
+      display: block;
+      margin-top: 8px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid #edf1f5;
+      color: #078fae;
+      font-weight: 800;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 38px;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .status {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: .86rem;
+      background: #eefbf7;
+      border: 1px solid rgba(0,207,145,.24);
+      color: #08775d;
+    }
+
+    @media (max-width: 820px) {
+      .hero { padding-top: 62px; }
+      .grid { grid-template-columns: 1fr; }
+      .card { padding: 22px; border-radius: 20px; }
+    }
+
+    @media (max-width: 520px) {
+      .shell { width: min(100% - 22px, 1120px); }
+      .nav { min-height: 68px; }
+      .nav-badge { display: none; }
+      h1 { font-size: clamp(2.55rem, 15vw, 4.1rem); }
+      .hero { padding: 52px 0 38px; }
+      .content { padding-top: 34px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell nav">
+      <a class="brand" href="#" aria-label="Solvia">Solvia</a>
+      <span class="nav-badge">Privacidade e dados</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="shell">
+      <p class="eyebrow">Conta e privacidade</p>
+      <h1>Exclusão de <span class="gradient-text">conta e dados</span></h1>
+      <p class="hero-lead">Esta é a página oficial da Solvia para que usuários solicitem a exclusão de sua conta e dos dados pessoais associados, quando aplicável.</p>
+    </div>
+  </section>
+
+  <main class="content">
+    <div class="shell grid">
+      <section class="card accent">
+        <h2>Como solicitar a exclusão</h2>
+        <p>Se você possui uma conta no aplicativo Solvia e deseja encerrá-la definitivamente, envie uma solicitação usando o mesmo endereço de e-mail vinculado à sua conta sempre que possível.</p>
+
+        <div class="steps">
+          <div class="step">
+            <div class="num">1</div>
+            <div><strong>Informe sua conta</strong><span>Use o e-mail cadastrado no Solvia para facilitar a identificação e a validação da solicitação.</span></div>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <div><strong>Envie o pedido</strong><span>Utilize o botão abaixo ou envie diretamente um e-mail para privacidade@solviaoficial.com solicitando a exclusão.</span></div>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <div><strong>Validação e processamento</strong><span>A Solvia poderá solicitar informações adicionais apenas quando necessário para confirmar a identidade do titular e proteger a conta contra exclusões indevidas.</span></div>
+          </div>
+        </div>
+
+        <div class="request-box" id="solicitar">
+          <h3>Solicitar exclusão por e-mail</h3>
+          <p>Preencha os campos abaixo. Ao continuar, seu aplicativo de e-mail será aberto com a solicitação pronta para envio.</p>
+
+          <label for="email">E-mail da conta Solvia</label>
+          <input id="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" required />
+
+          <label for="nome">Nome</label>
+          <input id="nome" type="text" autocomplete="name" placeholder="Seu nome" />
+
+          <label for="obs">Informação adicional (opcional)</label>
+          <textarea id="obs" placeholder="Ex.: nome da empresa ou outra informação que ajude a localizar sua conta."></textarea>
+
+          <button class="button" type="button" onclick="solicitarExclusao()">Solicitar exclusão da conta</button>
+          <div class="status" id="status">Abrindo seu aplicativo de e-mail...</div>
+          <p class="hint">O pedido só será enviado depois que você confirmar o envio no seu aplicativo de e-mail.</p>
+        </div>
+
+        <h3>O que acontece com os dados</h3>
+        <p>Após a confirmação válida da solicitação, a Solvia excluirá ou anonimizará os dados pessoais associados à conta que não precisem ser mantidos por obrigação legal, regulatória, prevenção a fraude, segurança ou exercício regular de direitos.</p>
+
+        <ul class="list">
+          <li>dados de identificação e perfil associados à conta, quando aplicável;</li>
+          <li>identificadores de autenticação e acesso vinculados à conta;</li>
+          <li>tokens e identificadores técnicos usados para notificações do aplicativo;</li>
+          <li>outros dados pessoais diretamente vinculados à conta que possam ser excluídos legalmente.</li>
+        </ul>
+
+        <h3>Dados que podem precisar ser mantidos</h3>
+        <p>Alguns registros podem ser conservados quando sua retenção for necessária para cumprimento de obrigações legais, fiscais, contábeis, regulatórias, prevenção de fraude, segurança ou exercício regular de direitos. Esses dados não serão mantidos para uso incompatível com essas finalidades.</p>
+
+        <div class="notice"><strong>Importante:</strong> a exclusão da conta é uma ação definitiva. Depois de concluída, o acesso à conta e aos dados eliminados não poderá ser restaurado.</div>
+      </section>
+
+      <aside>
+        <section class="card side-card">
+          <h2>Contato direto</h2>
+          <p>Você também pode iniciar a solicitação de exclusão diretamente pelo e-mail abaixo.</p>
+          <a class="contact" href="mailto:privacidade@solviaoficial.com?subject=Solicita%C3%A7%C3%A3o%20de%20exclus%C3%A3o%20de%20conta%20-%20Solvia">privacidade@solviaoficial.com</a>
+        </section>
+
+        <section class="card side-card">
+          <h2>Responsável</h2>
+          <p><strong>Kevyn Aparecido Freo</strong></p>
+          <p>Responsável pela Solvia e pelo tratamento das solicitações relacionadas à privacidade e aos dados pessoais.</p>
+        </section>
+
+        <section class="card side-card">
+          <h2>Prazo e direitos</h2>
+          <p>As solicitações serão tratadas de acordo com os prazos e requisitos previstos na legislação aplicável, incluindo a Lei Geral de Proteção de Dados Pessoais (LGPD), quando aplicável.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="shell footer-row">
+      <span>© 2026 Solvia. Todos os direitos reservados.</span>
+      <span>Responsável: Kevyn Aparecido Freo</span>
+    </div>
+  </footer>
+
+  <script>
+    function solicitarExclusao() {
+      const email = document.getElementById('email').value.trim();
+      const nome = document.getElementById('nome').value.trim();
+      const obs = document.getElementById('obs').value.trim();
+      const status = document.getElementById('status');
+
+      if (!email || !/^\S+@\S+\.\S+$/.test(email)) {
+        alert('Informe um e-mail válido vinculado à sua conta Solvia.');
+        document.getElementById('email').focus();
+        return;
+      }
+
+      const assunto = 'Solicitação de exclusão de conta - Solvia';
+      const corpo = [
+        'Olá, Solvia.',
+        '',
+        'Solicito a exclusão definitiva da minha conta Solvia e dos dados pessoais associados, observadas as retenções exigidas pela legislação aplicável.',
+        '',
+        'E-mail da conta: ' + email,
+        'Nome: ' + (nome || 'Não informado'),
+        'Informação adicional: ' + (obs || 'Não informada'),
+        '',
+        'Estou ciente de que poderá ser necessária uma validação de identidade antes da conclusão da exclusão.'
+      ].join('\n');
+
+      status.style.display = 'block';
+      window.location.href = 'mailto:privacidade@solviaoficial.com?subject=' + encodeURIComponent(assunto) + '&body=' + encodeURIComponent(corpo);
+    }
+  </script>
+</body>
+</html>
